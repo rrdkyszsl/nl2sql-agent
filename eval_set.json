@@ -1,0 +1,183 @@
+[
+  {
+    "question": "总销售额是多少？",
+    "expected_sql": "SELECT SUM(sales_amount) FROM sales",
+    "difficulty": "easy",
+    "type": "aggregation"
+  },
+  {
+    "question": "总共有多少笔订单？",
+    "expected_sql": "SELECT COUNT(*) FROM sales",
+    "difficulty": "easy",
+    "type": "aggregation"
+  },
+  {
+    "question": "各商品类别的总销售额分别是多少？",
+    "expected_sql": "SELECT category, SUM(sales_amount) FROM sales GROUP BY category",
+    "difficulty": "easy",
+    "type": "group_by"
+  },
+  {
+    "question": "各地区的总销售额分别是多少？",
+    "expected_sql": "SELECT region, SUM(sales_amount) FROM sales GROUP BY region",
+    "difficulty": "easy",
+    "type": "group_by"
+  },
+  {
+    "question": "华东地区的总销售额是多少？",
+    "expected_sql": "SELECT SUM(sales_amount) FROM sales WHERE region = '华东'",
+    "difficulty": "easy",
+    "type": "filter"
+  },
+  {
+    "question": "电子产品类别的销售总额是多少？",
+    "expected_sql": "SELECT SUM(sales_amount) FROM sales WHERE category = '电子产品'",
+    "difficulty": "easy",
+    "type": "filter"
+  },
+  {
+    "question": "食品类别的总销量是多少？",
+    "expected_sql": "SELECT SUM(quantity) FROM sales WHERE category = '食品'",
+    "difficulty": "easy",
+    "type": "filter"
+  },
+  {
+    "question": "单价高于300元的订单有多少？",
+    "expected_sql": "SELECT COUNT(*) FROM sales WHERE unit_price > 300",
+    "difficulty": "medium",
+    "type": "filter"
+  },
+  {
+    "question": "各商品类别的平均单价是多少？",
+    "expected_sql": "SELECT category, AVG(unit_price) FROM sales GROUP BY category",
+    "difficulty": "medium",
+    "type": "group_by"
+  },
+  {
+    "question": "各地区的订单数量分别是多少？",
+    "expected_sql": "SELECT region, COUNT(*) FROM sales GROUP BY region",
+    "difficulty": "easy",
+    "type": "group_by"
+  },
+  {
+    "question": "销售额最高的前10笔订单是哪些？",
+    "expected_sql": "SELECT order_id, sales_amount FROM sales ORDER BY sales_amount DESC LIMIT 10",
+    "difficulty": "medium",
+    "type": "top_n"
+  },
+  {
+    "question": "总销售额最高的前3个地区是哪些？",
+    "expected_sql": "SELECT region, SUM(sales_amount) FROM sales GROUP BY region ORDER BY SUM(sales_amount) DESC LIMIT 3",
+    "difficulty": "medium",
+    "type": "top_n"
+  },
+  {
+    "question": "哪个商品类别的销量最高？",
+    "expected_sql": "SELECT category, SUM(quantity) FROM sales GROUP BY category ORDER BY SUM(quantity) DESC LIMIT 1",
+    "difficulty": "medium",
+    "type": "top_n"
+  },
+  {
+    "question": "哪个地区的总销售额最高？",
+    "expected_sql": "SELECT region, SUM(sales_amount) FROM sales GROUP BY region ORDER BY SUM(sales_amount) DESC LIMIT 1",
+    "difficulty": "medium",
+    "type": "top_n"
+  },
+  {
+    "question": "华东地区中，哪个商品类别的销售额最高？",
+    "expected_sql": "SELECT category, SUM(sales_amount) FROM sales WHERE region = '华东' GROUP BY category ORDER BY SUM(sales_amount) DESC LIMIT 1",
+    "difficulty": "hard",
+    "type": "group_filter"
+  },
+  {
+    "question": "2023年3月的总销售额是多少？",
+    "expected_sql": "SELECT SUM(sales_amount) FROM sales WHERE date >= '2023-03-01' AND date < '2023-04-01'",
+    "difficulty": "medium",
+    "type": "date_range"
+  },
+  {
+    "question": "2023年第二季度的总销售额是多少？",
+    "expected_sql": "SELECT SUM(sales_amount) FROM sales WHERE date >= '2023-04-01' AND date < '2023-07-01'",
+    "difficulty": "medium",
+    "type": "date_range"
+  },
+  {
+    "question": "最近30天的总销售额是多少？",
+    "expected_sql": "SELECT SUM(sales_amount) FROM sales WHERE date >= (SELECT MAX(date) FROM sales) - INTERVAL '30 days'",
+    "difficulty": "hard",
+    "type": "date_range"
+  },
+  {
+    "question": "各商品类别在2023年的总销售额分别是多少？",
+    "expected_sql": "SELECT category, SUM(sales_amount) FROM sales WHERE date >= '2023-01-01' AND date < '2024-01-01' GROUP BY category",
+    "difficulty": "hard",
+    "type": "group_filter"
+  },
+  {
+    "question": "销售额最高的是哪一笔订单？",
+    "expected_sql": "SELECT order_id, sales_amount FROM sales ORDER BY sales_amount DESC LIMIT 1",
+    "difficulty": "easy",
+    "type": "top_n"
+  },
+  {
+    "question": "各地区的省份数量分别是多少？",
+    "expected_sql": "SELECT region, province_count FROM region_info",
+    "difficulty": "easy",
+    "type": "multi_table"
+  },
+  {
+    "question": "哪个地区的省份数量最多？",
+    "expected_sql": "SELECT region, province_count FROM region_info ORDER BY province_count DESC LIMIT 1",
+    "difficulty": "easy",
+    "type": "multi_table"
+  },
+  {
+    "question": "华东地区的省份数量是多少？",
+    "expected_sql": "SELECT province_count FROM region_info WHERE region = '华东'",
+    "difficulty": "easy",
+    "type": "multi_table"
+  },
+  {
+    "question": "各地区的总销售额和省份数量分别是多少？",
+    "expected_sql": "SELECT s.region, SUM(s.sales_amount) AS total_sales, MAX(r.province_count) AS province_count FROM sales s JOIN region_info r ON s.region = r.region GROUP BY s.region",
+    "difficulty": "hard",
+    "type": "join_aggregation"
+  },
+  {
+    "question": "哪个地区的省份数量最少？",
+    "expected_sql": "SELECT region, province_count FROM region_info ORDER BY province_count ASC LIMIT 1",
+    "difficulty": "easy",
+    "type": "multi_table"
+  },
+  {
+    "question": "GDP水平为高的地区有哪些？",
+    "expected_sql": "SELECT region FROM region_info WHERE gdp_level = '高'",
+    "difficulty": "easy",
+    "type": "multi_table"
+  },
+  {
+    "question": "GDP水平为高的地区的总销售额是多少？",
+    "expected_sql": "SELECT SUM(s.sales_amount) FROM sales s JOIN region_info r ON s.region = r.region WHERE r.gdp_level = '高'",
+    "difficulty": "hard",
+    "type": "join_filter"
+  },
+  {
+    "question": "各GDP水平的地区总销售额分别是多少？",
+    "expected_sql": "SELECT r.gdp_level, SUM(s.sales_amount) FROM sales s JOIN region_info r ON s.region = r.region GROUP BY r.gdp_level",
+    "difficulty": "hard",
+    "type": "join_group"
+  },
+  {
+    "question": "哪个GDP水平的地区总销售额最高？",
+    "expected_sql": "SELECT r.gdp_level, SUM(s.sales_amount) AS total_sales FROM sales s JOIN region_info r ON s.region = r.region GROUP BY r.gdp_level ORDER BY total_sales DESC LIMIT 1",
+    "difficulty": "hard",
+    "type": "join_group_top"
+  },
+  {
+    "question": "省份数量超过5个的地区中，哪个地区的总销售额最高？",
+    "expected_sql": "SELECT s.region, SUM(s.sales_amount) AS total_sales FROM sales s JOIN region_info r ON s.region = r.region WHERE r.province_count > 5 GROUP BY s.region ORDER BY total_sales DESC LIMIT 1",
+    "difficulty": "very_hard",
+    "type": "join_filter_group_top"
+  }
+
+]
